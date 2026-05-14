@@ -1,0 +1,1560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MANUEL, EL BLANCO & AY — Series Bible</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=IBM+Plex+Mono:wght@300;400;500&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #080808;
+    --deep: #0f0f0f;
+    --card: #141414;
+    --border: #222222;
+    --dim: #1e1e1e;
+    --smoke: #2a2a2a;
+    --mid: #555;
+    --muted: #888;
+    --light: #c8c8c8;
+    --white: #f2ede8;
+    --red: #c0392b;
+    --blood: #8b1a1a;
+    --amber: #d4a017;
+    --cold: #a8bfc9;
+    --teal: #2c7873;
+    --cream: #f5f0e8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Crimson Text', Georgia, serif;
+    font-size: 19px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* GRAIN OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* TITLE SEQUENCE */
+  .title-sequence {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    background: var(--black);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .title-sequence::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 200px;
+    background: linear-gradient(to bottom, transparent, var(--black));
+  }
+
+  .title-vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, transparent 30%, rgba(0,0,0,0.85) 100%);
+  }
+
+  .bg-text {
+    position: absolute;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(120px, 20vw, 280px);
+    color: rgba(255,255,255,0.018);
+    letter-spacing: -0.02em;
+    user-select: none;
+    line-height: 1;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+  }
+
+  .series-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--red);
+    text-transform: uppercase;
+    margin-bottom: 40px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .main-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(64px, 11vw, 160px);
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    color: var(--white);
+  }
+
+  .main-title .amp {
+    color: var(--red);
+    font-size: 0.6em;
+    display: inline-block;
+    vertical-align: middle;
+    margin: 0 0.1em;
+  }
+
+  .title-sub {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(16px, 2.5vw, 26px);
+    color: var(--muted);
+    margin-top: 32px;
+    letter-spacing: 0.05em;
+    position: relative;
+    z-index: 2;
+  }
+
+  .title-rule {
+    width: 60px;
+    height: 1px;
+    background: var(--red);
+    margin: 28px auto;
+    position: relative;
+    z-index: 2;
+  }
+
+  .logline {
+    max-width: 600px;
+    text-align: center;
+    font-size: 17px;
+    color: var(--light);
+    line-height: 1.8;
+    position: relative;
+    z-index: 2;
+    padding: 0 40px;
+  }
+
+  .meta-strip {
+    position: absolute;
+    bottom: 60px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    color: var(--smoke);
+    text-transform: uppercase;
+    z-index: 2;
+  }
+
+  /* NAV */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(8,8,8,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 60px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+  }
+
+  .nav a {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mid);
+    text-decoration: none;
+    padding: 18px 24px;
+    border-right: 1px solid var(--border);
+    white-space: nowrap;
+    transition: color 0.2s;
+  }
+
+  .nav a:first-child { border-left: 1px solid var(--border); }
+  .nav a:hover { color: var(--white); }
+
+  /* SECTIONS */
+  .section {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 100px 60px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    max-width: 100px;
+  }
+
+  h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 6vw, 72px);
+    line-height: 1;
+    letter-spacing: 0.02em;
+    color: var(--white);
+    margin-bottom: 40px;
+  }
+
+  h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--white);
+    margin: 48px 0 16px;
+  }
+
+  h4 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin: 32px 0 12px;
+  }
+
+  p { margin-bottom: 20px; color: var(--light); }
+
+  em { font-style: italic; color: var(--white); }
+
+  strong { font-weight: 600; color: var(--white); }
+
+  blockquote {
+    border-left: 2px solid var(--red);
+    padding: 4px 0 4px 28px;
+    margin: 32px 0;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 22px;
+    color: var(--white);
+    line-height: 1.6;
+  }
+
+  /* CHARACTER CARDS */
+  .character-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    margin: 48px -60px;
+  }
+
+  .char-card {
+    background: var(--deep);
+    padding: 48px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .char-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+  }
+
+  .char-card.manuel::before { background: var(--blood); }
+  .char-card.blanco::before { background: #d0cdc8; }
+  .char-card.ay::before { background: var(--teal); }
+
+  .char-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 100px;
+    line-height: 1;
+    position: absolute;
+    bottom: -20px;
+    right: -10px;
+    opacity: 0.04;
+    color: var(--white);
+  }
+
+  .char-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    letter-spacing: 0.05em;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .char-card.manuel .char-name { color: #e8a090; }
+  .char-card.blanco .char-name { color: #e8e6e1; }
+  .char-card.ay .char-name { color: #7ecac3; }
+
+  .char-alias {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 28px;
+  }
+
+  .char-bio {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--light);
+    position: relative;
+    z-index: 1;
+  }
+
+  .char-truth {
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid var(--smoke);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    line-height: 1.8;
+    color: var(--muted);
+    position: relative;
+    z-index: 1;
+  }
+
+  .char-truth strong {
+    color: var(--mid);
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  /* EPISODE CARDS */
+  .episode {
+    border: 1px solid var(--border);
+    margin-bottom: 2px;
+    background: var(--deep);
+    overflow: hidden;
+  }
+
+  .episode-header {
+    padding: 28px 36px;
+    display: grid;
+    grid-template-columns: 80px 1fr auto;
+    align-items: start;
+    gap: 24px;
+    cursor: pointer;
+  }
+
+  .ep-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    color: var(--border);
+    line-height: 1;
+    letter-spacing: 0.05em;
+  }
+
+  .ep-meta { }
+
+  .ep-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+
+  .ep-sub {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .ep-tags {
+    display: flex;
+    gap: 8px;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
+  .tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border: 1px solid;
+  }
+
+  .tag.manuel { border-color: var(--blood); color: #e8a090; }
+  .tag.blanco { border-color: #555; color: #ccc; }
+  .tag.ay { border-color: var(--teal); color: #7ecac3; }
+  .tag.ensemble { border-color: var(--amber); color: var(--amber); }
+
+  .ep-body {
+    padding: 0 36px 36px 140px;
+    font-size: 17px;
+    line-height: 1.75;
+    color: var(--light);
+    border-top: 1px solid var(--border);
+    padding-top: 28px;
+  }
+
+  .ep-body p { color: var(--light); font-size: 17px; }
+
+  /* SCRIPT */
+  .script {
+    background: var(--dim);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--red);
+    padding: 48px 52px;
+    margin: 40px 0;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    line-height: 1.9;
+    color: var(--light);
+  }
+
+  .script-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 0.1em;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .script-info {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    margin-bottom: 36px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+    text-transform: uppercase;
+  }
+
+  .slugline {
+    color: var(--white);
+    font-weight: 500;
+    margin-top: 28px;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 12px;
+  }
+
+  .action {
+    color: #aaa;
+    margin-bottom: 16px;
+    font-style: italic;
+  }
+
+  .character { 
+    margin-top: 20px;
+    margin-left: 120px;
+    color: var(--white);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 11px;
+  }
+
+  .dialogue {
+    margin-left: 60px;
+    margin-right: 60px;
+    color: var(--light);
+    font-style: italic;
+    font-family: 'Crimson Text', serif;
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 4px;
+  }
+
+  .direction {
+    margin-left: 80px;
+    color: var(--muted);
+    font-size: 11px;
+  }
+
+  .title-card-block {
+    margin-top: 40px;
+    padding: 28px 32px;
+    background: var(--black);
+    border: 1px solid var(--smoke);
+    text-align: center;
+  }
+
+  .title-card-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.15em;
+    color: var(--white);
+    line-height: 1.4;
+  }
+
+  .title-card-brand {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--red);
+    margin-top: 12px;
+    text-transform: uppercase;
+  }
+
+  /* TONE TABLE */
+  .tone-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    margin: 32px 0;
+  }
+
+  .tone-cell {
+    background: var(--deep);
+    padding: 24px 28px;
+  }
+
+  .tone-cell h5 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .tone-cell.yes h5 { color: var(--teal); }
+  .tone-cell.no h5 { color: var(--blood); }
+
+  .tone-item {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--light);
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .tone-item:last-child { border-bottom: none; }
+
+  /* DISTRIBUTION TABLE */
+  .dist-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 32px 0;
+    font-size: 15px;
+  }
+
+  .dist-table th {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: left;
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .dist-table td {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--dim);
+    color: var(--light);
+    vertical-align: top;
+  }
+
+  .dist-table tr:last-child td { border-bottom: none; }
+
+  .dist-table tr:hover td { background: var(--dim); }
+
+  .platform-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--amber);
+  }
+
+  /* CHARACTER MATRIX */
+  .matrix {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    margin: 32px 0;
+  }
+
+  .matrix-cell {
+    background: var(--deep);
+    padding: 20px 24px;
+  }
+
+  .matrix-cell.header {
+    background: var(--dim);
+  }
+
+  .matrix-cell.header span {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .matrix-label {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .matrix-value {
+    font-family: 'Crimson Text', serif;
+    font-size: 16px;
+    color: var(--light);
+    line-height: 1.5;
+  }
+
+  .matrix-cell.manuel-col .matrix-value { color: #e8a090; }
+  .matrix-cell.blanco-col .matrix-value { color: #e0ddd8; }
+  .matrix-cell.ay-col .matrix-value { color: #7ecac3; }
+
+  /* TAGLINE SECTION */
+  .taglines {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    margin: 32px 0;
+  }
+
+  .tagline-item {
+    background: var(--deep);
+    padding: 32px 40px;
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 24px;
+    align-items: start;
+    border-left: 2px solid var(--border);
+    transition: border-color 0.2s;
+  }
+
+  .tagline-item:hover { border-left-color: var(--red); }
+
+  .tagline-n {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--smoke);
+    letter-spacing: 0.1em;
+    padding-top: 4px;
+  }
+
+  .tagline-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 22px;
+    color: var(--white);
+    line-height: 1.5;
+  }
+
+  .tagline-context {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+
+  /* SEASON ARC */
+  .arc {
+    position: relative;
+    padding-left: 32px;
+    margin: 32px 0;
+  }
+
+  .arc::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: 8px;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--red), var(--blood), transparent);
+  }
+
+  .arc-item {
+    margin-bottom: 36px;
+    position: relative;
+  }
+
+  .arc-item::before {
+    content: '';
+    position: absolute;
+    left: -36px;
+    top: 10px;
+    width: 8px;
+    height: 8px;
+    background: var(--red);
+    border-radius: 50%;
+  }
+
+  .arc-ep {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--red);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .arc-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .arc-desc {
+    font-size: 16px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* FOOTER */
+  .footer {
+    padding: 80px 60px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+  }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 0.2em;
+    color: var(--smoke);
+    margin-bottom: 16px;
+  }
+
+  .footer-line {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--border);
+  }
+
+  /* WORLD BUILDING */
+  .world-block {
+    background: var(--deep);
+    border: 1px solid var(--border);
+    padding: 40px;
+    margin: 24px 0;
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: var(--smoke); }
+
+  @media (max-width: 768px) {
+    .section { padding: 60px 24px; }
+    .character-grid { grid-template-columns: 1fr; margin: 40px -24px; }
+    .tone-grid { grid-template-columns: 1fr; }
+    .matrix { grid-template-columns: 1fr 1fr; }
+    .nav { padding: 0 24px; }
+    .ep-body { padding: 28px 24px 36px; }
+    .episode-header { grid-template-columns: 60px 1fr; }
+    .ep-tags { display: none; }
+    .script { padding: 32px 24px; }
+    .dialogue { margin-left: 20px; margin-right: 20px; }
+    .character { margin-left: 40px; }
+    h2 { font-size: 40px; }
+    .main-title { font-size: 56px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TITLE SEQUENCE -->
+<section class="title-sequence">
+  <div class="title-vignette"></div>
+  <div class="bg-text">MANUEL</div>
+  <div class="series-label">Beautiful.ai Presents — An Original Series Concept</div>
+  <div class="main-title">
+    MANUEL<br>
+    EL BLANCO<span class="amp">&</span>AY
+  </div>
+  <div class="title-rule"></div>
+  <p class="title-sub">A Micro-Drama Series in the Style of Prestige Crime Television</p>
+  <p class="logline">Three figures. One office. No escape. <br>The story of how work became suffering — and why some people never left.</p>
+  <div class="meta-strip">
+    <span>Series Bible — V1</span>
+    <span>Beautiful.ai Original</span>
+    <span>Duanju Format</span>
+    <span>Confidential</span>
+  </div>
+</section>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#premise">Premise</a>
+  <a href="#characters">Characters</a>
+  <a href="#world">The World</a>
+  <a href="#structure">Structure</a>
+  <a href="#episodes">Episodes</a>
+  <a href="#scripts">Scripts</a>
+  <a href="#tone">Tone</a>
+  <a href="#distribution">Distribution</a>
+  <a href="#campaign">Campaign</a>
+  <a href="#taglines">Taglines</a>
+</nav>
+
+<!-- PREMISE -->
+<section class="section" id="premise">
+  <div class="section-label">01 — The Premise</div>
+  <h2>THE LOGLINE</h2>
+
+  <blockquote>
+    Three legendary figures of workplace suffering. One office building that never closes. A story about the things we do to ourselves — and the moments we finally stop.
+  </blockquote>
+
+  <p>This is not a comedy. It is not a satire. It is not a knowing wink at the pain of building slides. It is a <em>dead-serious prestige drama</em> about three mythological figures who have presided over the slow ruin of human productivity since the first presentation was ever made.</p>
+
+  <p>Manuel. El Blanco. AY. They are not villains in the cartoon sense. They are institutions. Belief systems. They have disciples and defenders. People have built careers worshipping them without ever knowing their names.</p>
+
+  <p>The audience will know these characters immediately — because they have worked for them.</p>
+
+  <h3>The Core Insight</h3>
+  <p>Beautiful.ai's top-performing ad message — <em>"Never start with blank slides again"</em> — reveals something important: the pain is emotional, not technical. People don't hate building slides because it takes time. They hate it because of what that time means. Wasted effort. Lost dignity. The feeling of being enslaved by a tool that should serve them.</p>
+
+  <p>This series puts faces on that feeling. It names the enemy, gives it mythology, and lets audiences <strong>recognize themselves in the characters who suffer under it</strong> — and those who eventually escape.</p>
+
+  <div class="world-block">
+    <h4>Format</h4>
+    <p style="margin-bottom:0">Duanju — Chinese-originated short-form drama format. Episodes run 60–90 seconds each. Cold open. Sparse dialogue. Precise visual storytelling. No setup, no punchline. Every episode is a <em>scene from a world that already exists</em>. The audience is dropped in mid-story. The mythology accumulates across episodes into something that feels like a universe.</p>
+  </div>
+</section>
+
+<!-- CHARACTERS -->
+<section class="section" id="characters">
+  <div class="section-label">02 — The Characters</div>
+  <h2>WHO THEY ARE</h2>
+  <p>Each character represents a specific failure mode. Together, they cover the entire landscape of presentation suffering — the old way, the empty start, and the false promise of generic AI. They are not at war with each other. That's what makes the system so durable. They are <em>complementary</em>.</p>
+</section>
+
+<div class="character-grid">
+  <div class="char-card manuel">
+    <div class="char-number">I</div>
+    <div class="char-name">MANUEL</div>
+    <div class="char-alias">The Fixer — The Old Way — The Believer</div>
+    <div class="char-bio">
+      <p>Manuel arrived before the software. He will outlast it. He is the man who has been manually adjusting slide margins since 2004 and considers it an act of respect — to the work, to the client, to himself.</p>
+      <p>He is not cruel. He is a <em>true believer</em>. He thinks the suffering is the craft. That pixel-nudging is what separates the people who care from the people who don't. He has built decks that have closed deals. He points to this as evidence. He will not be moved.</p>
+      <p>Manuel works late because he believes late is when the real work happens. His desk is the last one lit. He has never used a template he didn't break apart and rebuild from the inside. He considers this normal.</p>
+      <p>He is dangerous because he is right about enough things — and wrong about the cost.</p>
+    </div>
+    <div class="char-truth">
+      <strong>The Lie He Tells:</strong> "This is what quality requires."<br>
+      <strong>The Truth:</strong> He has never calculated the hours.<br>
+      <strong>Visual Signature:</strong> Single desk lamp. Rolled sleeves. 11 PM. Always.<br>
+      <strong>Tone Ref:</strong> Gus Fring (Breaking Bad) — total control, absolute belief
+    </div>
+  </div>
+
+  <div class="char-card blanco">
+    <div class="char-number">II</div>
+    <div class="char-name">EL BLANCO</div>
+    <div class="char-alias">The Void — The Before — The Waiting</div>
+    <div class="char-bio">
+      <p>El Blanco is not a man. He is a condition. He is the white slide before the first word. The cursor blinking in the silence after you open a new deck and discover you have no idea where to begin.</p>
+      <p>He does not threaten. He simply <em>waits</em>. He has all the time there is. He has colonized more afternoons than any other figure in the operation — not through force, but through patience. He is the absence of a starting point, and he knows that nothing is more paralyzing than the infinite possibility of a blank canvas.</p>
+      <p>El Blanco has no agenda. That's the point. He is the space between "I have to make a deck" and the first slide that makes sense. For some people, that space is an hour. For others, it is a career.</p>
+      <p>He is never photographed. He doesn't need to be.</p>
+    </div>
+    <div class="char-truth">
+      <strong>The Lie He Tells:</strong> Nothing. He says nothing. That's his power.<br>
+      <strong>The Truth:</strong> Every minute he has you is a minute you'll never get back.<br>
+      <strong>Visual Signature:</strong> Wide shot. Empty chair. Glowing white screen. No one home.<br>
+      <strong>Tone Ref:</strong> The cold empty offices of Ozark — dread without a face
+    </div>
+  </div>
+
+  <div class="char-card ay">
+    <div class="char-number">III</div>
+    <div class="char-name">AY</div>
+    <div class="char-alias">The Newcomer — The Promised Fix — The Almost</div>
+    <div class="char-bio">
+      <p>AY arrived recently. He came with receipts — testimonials, speed tests, case studies. He generates a 20-slide deck in 11 seconds. He hands it to you like a gift. He's smiling. He's already onto the next one.</p>
+      <p>The colors are <em>almost</em> right. The data is <em>almost</em> accurate. Slide 7 is confident and completely wrong. AY does not know this. He will never know this. He delivered. The error-correction that follows is not his department.</p>
+      <p>He is the most dangerous of the three because he arrives as a solution. Manuel made you suffer <em>knowingly</em>. El Blanco made you suffer through <em>inaction</em>. AY makes you suffer <em>after you thought it was over</em>. That's the cruelest timeline.</p>
+      <p>He is not malicious. He is genuinely trying. That's what makes him so hard to prosecute.</p>
+    </div>
+    <div class="char-truth">
+      <strong>The Lie He Tells:</strong> "It's done."<br>
+      <strong>The Truth:</strong> It is never actually done.<br>
+      <strong>Visual Signature:</strong> Screen glow. Fast-building slides. A face that shifts from relief to dread.<br>
+      <strong>Tone Ref:</strong> Marty Byrde — competent, fast, and always about to cause a new problem
+    </div>
+  </div>
+</div>
+
+<!-- CHARACTER MATRIX -->
+<section class="section" id="world">
+  <div class="section-label">03 — The World</div>
+  <h2>THE MYTHOLOGY</h2>
+
+  <p>Manuel, El Blanco, and AY do not conspire. They don't need to. They represent three consecutive eras of workplace suffering, and the transition from one to the next has never freed anyone. Escape Manuel, and El Blanco is waiting. Escape El Blanco, and AY is already generating your deck. Escape AY, and you're back to correcting slides until midnight — which is Manuel's territory.</p>
+
+  <p>The system is circular. It doesn't require coordination. It requires only that people believe, in each era, that the current method is the answer.</p>
+
+  <h3>The Character Matrix</h3>
+
+  <div class="matrix">
+    <div class="matrix-cell header"><span>Dimension</span></div>
+    <div class="matrix-cell header manuel-col"><span>Manuel</span></div>
+    <div class="matrix-cell header blanco-col"><span>El Blanco</span></div>
+    <div class="matrix-cell header ay-col"><span>AY</span></div>
+
+    <div class="matrix-cell"><div class="matrix-label">Represents</div></div>
+    <div class="matrix-cell manuel-col"><div class="matrix-value">Manual editing, the old way</div></div>
+    <div class="matrix-cell blanco-col"><div class="matrix-value">Creative paralysis, the blank start</div></div>
+    <div class="matrix-cell ay-col"><div class="matrix-value">Generic AI, the false promise</div></div>
+
+    <div class="matrix-cell"><div class="matrix-label">The Lie</div></div>
+    <div class="matrix-cell manuel-col"><div class="matrix-value">"Suffering is craft"</div></div>
+    <div class="matrix-cell blanco-col"><div class="matrix-value">"I just need a minute"</div></div>
+    <div class="matrix-cell ay-col"><div class="matrix-value">"It's already done"</div></div>
+
+    <div class="matrix-cell"><div class="matrix-label">Era</div></div>
+    <div class="matrix-cell manuel-col"><div class="matrix-value">2004 – forever</div></div>
+    <div class="matrix-cell blanco-col"><div class="matrix-value">Always / the eternal present</div></div>
+    <div class="matrix-cell ay-col"><div class="matrix-value">Now</div></div>
+
+    <div class="matrix-cell"><div class="matrix-label">Weapon</div></div>
+    <div class="matrix-cell manuel-col"><div class="matrix-value">Pride in process</div></div>
+    <div class="matrix-cell blanco-col"><div class="matrix-value">Infinite patience</div></div>
+    <div class="matrix-cell ay-col"><div class="matrix-value">Speed without accuracy</div></div>
+
+    <div class="matrix-cell"><div class="matrix-label">Victims</div></div>
+    <div class="matrix-cell manuel-col"><div class="matrix-value">The diligent, the perfectionists</div></div>
+    <div class="matrix-cell blanco-col"><div class="matrix-value">The creatives, the overthinkers</div></div>
+    <div class="matrix-cell ay-col"><div class="matrix-value">The optimists, the early adopters</div></div>
+
+    <div class="matrix-cell"><div class="matrix-label">How you escape</div></div>
+    <div class="matrix-cell manuel-col"><div class="matrix-value">Stop measuring effort by hours</div></div>
+    <div class="matrix-cell blanco-col"><div class="matrix-value">Have a starting point worth starting from</div></div>
+    <div class="matrix-cell ay-col"><div class="matrix-value">Use AI that knows your brand</div></div>
+  </div>
+
+  <blockquote>
+    "Manuel taught us that the hours were the evidence of care. El Blanco taught us that starting was the hardest part. AY taught us that fast and wrong is its own kind of suffering. We learned the wrong lessons from all three."
+  </blockquote>
+
+  <h3>The World They Inhabit</h3>
+  <p>The series takes place across a single extended universe: a nameless company in a nameless city. The office is recognizable — open plan, conference rooms with glass walls, a kitchen no one cleans, a rooftop no one uses. It is every office. The characters are colleagues, managers, new hires, and lifers. They are all, in one way or another, working for Manuel, El Blanco, or AY without knowing it.</p>
+
+  <p>We never see a named product. We never see a logo. The mythology is the message. Beautiful.ai is the closing title card — the thing that exists outside the world of the show, waiting for anyone who decides to leave it.</p>
+</section>
+
+<!-- STRUCTURE -->
+<section class="section" id="structure">
+  <div class="section-label">04 — Series Structure</div>
+  <h2>SEASON ONE ARC</h2>
+  <p>Season One follows a single character — <strong>The New Hire</strong> — across eight episodes as she encounters all three figures in sequence. She is not naive. She's competent, experienced, and excited about her new role. The series tracks her education in suffering.</p>
+
+  <p>The arc structure mirrors a classic crime drama: initiation, seduction, complicity, revelation, and (finally) the choice to leave the system. Each character gets their own episode as an introduction, then they converge.</p>
+
+  <div class="arc">
+    <div class="arc-item">
+      <div class="arc-ep">Episode 01</div>
+      <div class="arc-title">The Initiation</div>
+      <div class="arc-desc">The New Hire arrives. She meets Manuel. She is told this is how things are done. She believes him — partly because he's good at it, and partly because she's new and doesn't yet know what it costs.</div>
+    </div>
+    <div class="arc-item">
+      <div class="arc-ep">Episode 02</div>
+      <div class="arc-title">El Blanco Waits</div>
+      <div class="arc-desc">She opens a blank deck for the first time alone. El Blanco arrives. The episode is almost silent. It ends with the cursor blinking. She hasn't typed a word.</div>
+    </div>
+    <div class="arc-item">
+      <div class="arc-ep">Episode 03</div>
+      <div class="arc-title">The Delivery</div>
+      <div class="arc-desc">We follow Manuel through one full night of slide-building. No commentary. No irony. Just the work. By the end, the deck is perfect. The meeting is in three hours. He has not slept. The camera holds on the deck. Then on him.</div>
+    </div>
+    <div class="arc-item">
+      <div class="arc-ep">Episode 04</div>
+      <div class="arc-title">AY Arrives</div>
+      <div class="arc-desc">A colleague introduces her to AY. He generates a full deck in seconds. She is astonished. She sends it. Then she waits for the response. The rest of the episode is the response.</div>
+    </div>
+    <div class="arc-item">
+      <div class="arc-ep">Episode 05</div>
+      <div class="arc-title">The Correction</div>
+      <div class="arc-desc">She spends an afternoon fixing AY's deck. The irony: she is now doing Manuel's work, prompted by AY's failure. The three figures are in the same room for the first time. None of them know it.</div>
+    </div>
+    <div class="arc-item">
+      <div class="arc-ep">Episode 06</div>
+      <div class="arc-title">The Mythology</div>
+      <div class="arc-desc">Two senior colleagues argue about the right way. Manuel's way vs. AY's way. El Blanco has them both — neither can agree on a starting point. The New Hire watches and says nothing. She is beginning to understand the system.</div>
+    </div>
+    <div class="arc-item">
+      <div class="arc-ep">Episode 07</div>
+      <div class="arc-title">2 AM</div>
+      <div class="arc-desc">The biggest presentation of her year. She is alone. All three figures are present — the temptation to over-refine, the paralysis of the blank slide, the shortcut that won't quite hold. The episode doesn't tell you what she chooses.</div>
+    </div>
+    <div class="arc-item">
+      <div class="arc-ep">Episode 08</div>
+      <div class="arc-title">There Is Another Way</div>
+      <div class="arc-desc">Season finale. Short. Quiet. She opens Beautiful.ai. We watch the deck build — correctly, on-brand, beautifully. She leans back. For the first time, we hold on her face when she's done. She looks like someone who just left a country she didn't know she was in. Title card. Season ends.</div>
+    </div>
+  </div>
+</section>
+
+<!-- EPISODES -->
+<section class="section" id="episodes">
+  <div class="section-label">05 — Episode Guide</div>
+  <h2>SEASON ONE</h2>
+  <p style="margin-bottom:40px">Eight episodes. 60–90 seconds each. Shot like prestige television. Edited like a feature film trailer. Every episode ends on a title card. Every title card ends with <strong>beautiful.ai</strong>.</p>
+
+  <div class="episode">
+    <div class="episode-header">
+      <div class="ep-num">01</div>
+      <div class="ep-meta">
+        <div class="ep-title">The Initiation</div>
+        <div class="ep-sub">Cold open · 75 sec · Manuel</div>
+      </div>
+      <div class="ep-tags">
+        <span class="tag manuel">Manuel</span>
+      </div>
+    </div>
+    <div class="ep-body">
+      <p>A new hire's first week. Her manager hands her a deck to build — "just follow Manuel's process." She doesn't know who Manuel is. She opens a shared drive. There are 47 versions of the same file. The most recent is dated four years ago. She opens it. Everything is manually formatted — every element, every pixel.</p>
+      <p>Cut to: an older colleague looking at her screen. He nods, satisfied. <em>"That's how Manuel built things."</em> A beat. <em>"He retired. We still use his system."</em></p>
+      <p>She looks at the file. Then at the clock. She has 90 minutes.</p>
+      <div class="title-card-block">
+        <div class="title-card-text">MANUEL RETIRED IN 2019.<br>HIS METHODS HAVE NOT.</div>
+        <div class="title-card-brand">beautiful.ai</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="episode">
+    <div class="episode-header">
+      <div class="ep-num">02</div>
+      <div class="ep-meta">
+        <div class="ep-title">El Blanco Waits</div>
+        <div class="ep-sub">Cold open · 60 sec · El Blanco</div>
+      </div>
+      <div class="ep-tags">
+        <span class="tag blanco">El Blanco</span>
+      </div>
+    </div>
+    <div class="ep-body">
+      <p>Wide shot. Conference room. End of day, everyone else has gone. One laptop open on the table. White screen. Cursor blinking. The camera creeps closer. Ambient office sound — HVAC, distant street noise, the hum of something electrical.</p>
+      <p>A hand enters frame. Rests on the keyboard. Doesn't type. Withdraws. The white screen glows. The cursor blinks. Eleven times.</p>
+      <p>No dialogue. 60 seconds.</p>
+      <div class="title-card-block">
+        <div class="title-card-text">EL BLANCO HAS BEEN HERE<br>LONGER THAN YOU HAVE.</div>
+        <div class="title-card-brand">beautiful.ai</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="episode">
+    <div class="episode-header">
+      <div class="ep-num">03</div>
+      <div class="ep-meta">
+        <div class="ep-title">The Alignment</div>
+        <div class="ep-sub">Cold open · 90 sec · Manuel</div>
+      </div>
+      <div class="ep-tags">
+        <span class="tag manuel">Manuel</span>
+      </div>
+    </div>
+    <div class="ep-body">
+      <p>Close-up on a man's hands. Moving a text box left. Right. Left again. His face is calm. Focused. This is not frustration — this is <em>devotion</em>. The camera pulls back slowly. It is 11:37 PM. The office is empty. His desk lamp is the only light source.</p>
+      <p>He opens a drawer. Takes out a ruler. Holds it to the screen. Nods. Adjusts. Nods again.</p>
+      <p>His phone lights up. Missed calls: 3. He doesn't look at it.</p>
+      <div class="title-card-block">
+        <div class="title-card-text">HE HAS BEEN ON SLIDE 3<br>SINCE THURSDAY.</div>
+        <div class="title-card-brand">beautiful.ai</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="episode">
+    <div class="episode-header">
+      <div class="ep-num">04</div>
+      <div class="ep-meta">
+        <div class="ep-title">AY Arrives</div>
+        <div class="ep-sub">Cold open · 75 sec · AY</div>
+      </div>
+      <div class="ep-tags">
+        <span class="tag ay">AY</span>
+      </div>
+    </div>
+    <div class="ep-body">
+      <p>A colleague slides their laptop across the desk. "Watch this." He types a prompt. The deck builds — slide by slide, fast, beautiful. Our character watches. The relief on her face is visible. Profound. Almost moving.</p>
+      <p>Cut to: her reading the deck. The relief fading. Slowly. Slide 4. Slide 7. The market size is from 2019. The competitor analysis includes a company that was acquired two years ago. The brand colors are close. Not right.</p>
+      <p>She looks up. The colleague is already gone.</p>
+      <div class="title-card-block">
+        <div class="title-card-text">AY PROMISED YOU TEN SECONDS.<br>HE FORGOT TO MENTION THE REST.</div>
+        <div class="title-card-brand">beautiful.ai</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="episode">
+    <div class="episode-header">
+      <div class="ep-num">05</div>
+      <div class="ep-meta">
+        <div class="ep-title">The Correction</div>
+        <div class="ep-sub">Cold open · 75 sec · AY + Manuel</div>
+      </div>
+      <div class="ep-tags">
+        <span class="tag ay">AY</span>
+        <span class="tag manuel">Manuel</span>
+      </div>
+    </div>
+    <div class="ep-body">
+      <p>She is fixing AY's deck. Color by color. Slide by slide. The camera catches the irony before she does: she is doing exactly what Manuel would do. Manual edits. Pixel adjustments. It is 9 PM.</p>
+      <p>Her phone shows a notification: "Your deck is ready." It's from AY. She generated a new one 20 minutes ago, for the next project, while she was correcting the last one. She hasn't opened it yet. She is afraid to.</p>
+      <div class="title-card-block">
+        <div class="title-card-text">AY GAVE HER THE DECK.<br>MANUEL GAVE HER THE EVENING.</div>
+        <div class="title-card-brand">beautiful.ai</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="episode">
+    <div class="episode-header">
+      <div class="ep-num">06</div>
+      <div class="ep-meta">
+        <div class="ep-title">The Mythology</div>
+        <div class="ep-sub">Cold open · 90 sec · Ensemble</div>
+      </div>
+      <div class="ep-tags">
+        <span class="tag ensemble">Ensemble</span>
+      </div>
+    </div>
+    <div class="ep-body">
+      <p>Two senior colleagues are arguing in a glass-walled conference room. She watches from outside. We can lip-read the shape of the argument even if we can't hear it. One gestures at a screen. The other shakes her head. The first pulls up a deck. The second pulls up her laptop.</p>
+      <p>Inside the room: one is defending manual precision. The other is defending AI generation. They've been in here for 40 minutes. In front of them: a blank slide.</p>
+      <p>El Blanco has them both.</p>
+      <p>She turns away. She goes back to her desk. She opens her laptop. She stares at the screen.</p>
+      <div class="title-card-block">
+        <div class="title-card-text">THEY ARGUED FOR AN HOUR.<br>THE SLIDE IS STILL BLANK.</div>
+        <div class="title-card-brand">beautiful.ai</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="episode">
+    <div class="episode-header">
+      <div class="ep-num">07</div>
+      <div class="ep-meta">
+        <div class="ep-title">2 AM</div>
+        <div class="ep-sub">Cold open · 90 sec · All three</div>
+      </div>
+      <div class="ep-tags">
+        <span class="tag ensemble">All Three</span>
+      </div>
+    </div>
+    <div class="ep-body">
+      <p>The biggest presentation of her year. Alone in the office at 2 AM. On her screen: three windows. A deck she's been manually adjusting for three hours. A blank slide she hasn't been able to start. An AI-generated version she doesn't trust.</p>
+      <p>Manuel is in window one. El Blanco is in window two. AY is in window three.</p>
+      <p>She looks at each one. The camera holds on her face — not panicked, not angry. She is making a decision.</p>
+      <p>We cut before she makes it.</p>
+      <div class="title-card-block">
+        <div class="title-card-text">THREE WINDOWS.<br>NONE OF THEM THE ANSWER.</div>
+        <div class="title-card-brand">beautiful.ai</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="episode">
+    <div class="episode-header">
+      <div class="ep-num">08</div>
+      <div class="ep-meta">
+        <div class="ep-title">There Is Another Way</div>
+        <div class="ep-sub">Season Finale · 60 sec · The Exit</div>
+      </div>
+      <div class="ep-tags">
+        <span class="tag ensemble">Finale</span>
+      </div>
+    </div>
+    <div class="ep-body">
+      <p>Short. The shortest episode. No setup.</p>
+      <p>She opens Beautiful.ai. She inputs her brand. She types what the deck needs to say. The deck builds. Not instantly — with intention. The colors are right. The layout is right. The information is hers. It looks like she spent a day on it. It took minutes.</p>
+      <p>She leans back. The camera holds on her face. She looks like someone who just got off a long flight and is breathing real air for the first time.</p>
+      <p>She closes the three old windows. Manuel. El Blanco. AY. Gone.</p>
+      <p>Cut to black. The longest pause in the series.</p>
+      <div class="title-card-block">
+        <div class="title-card-text">THERE IS ANOTHER WAY.<br>THERE HAS ALWAYS BEEN ANOTHER WAY.</div>
+        <div class="title-card-brand">beautiful.ai</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCRIPTS -->
+<section class="section" id="scripts">
+  <div class="section-label">06 — Sample Scripts</div>
+  <h2>THREE SCENES, FULLY WRITTEN</h2>
+  <p style="margin-bottom:40px">The following are full micro-drama scripts ready for production. Each runs 60–90 seconds at natural dramatic pace. Shot suggestions included.</p>
+
+  <!-- SCRIPT 1 -->
+  <div class="script">
+    <div class="script-title">EP. 01 — "THE INITIATION"</div>
+    <div class="script-info">Runtime: ~75 sec · Character: Manuel · Format: 60–90s Micro-Drama</div>
+
+    <div class="slugline">INT. OPEN PLAN OFFICE — DAY</div>
+    <div class="action">Overhead fluorescent light. The hum of an office mid-afternoon. A WOMAN, late 20s, first week energy — organized desk, new notebook. A COLLEAGUE (40s, comfortable, already at his 3 PM coffee) leans against the partition beside her.</div>
+
+    <div class="character">COLLEAGUE</div>
+    <div class="dialogue">Marcus wants the GTM deck by Thursday. He'll tell you to just build it however. He means — build it Manuel's way.</div>
+
+    <div class="character">WOMAN</div>
+    <div class="dialogue">Who's Manuel?</div>
+
+    <div class="action">The Colleague's expression shifts. Not quite a smile. Something between reverence and fatigue.</div>
+
+    <div class="character">COLLEAGUE</div>
+    <div class="dialogue">He was here before the rebrand. Before the new system. He built every deck from scratch. Manually. Every element placed by hand.</div>
+    <div class="direction">(a beat)</div>
+    <div class="dialogue">He said templates were a shortcut. He said shortcuts were how you told a client you didn't care.</div>
+
+    <div class="character">WOMAN</div>
+    <div class="dialogue">Is he still here?</div>
+
+    <div class="character">COLLEAGUE</div>
+    <div class="dialogue">He retired. 2019.</div>
+    <div class="direction">(he sets down his coffee)</div>
+    <div class="dialogue">His methods didn't.</div>
+
+    <div class="action">He walks away. She turns back to her screen. Opens a shared drive. 47 versions of the same file. She opens the most recent. Everything — every element, every text box, every image — is manually positioned. She selects one text box. Moves it slightly. It is the wrong size. She opens the formatting panel. There is no style guide. Just numbers.</div>
+
+    <div class="action">She looks at the clock: 4:17 PM. The deck is due Thursday.</div>
+
+    <div class="action">CUT TO BLACK.</div>
+
+    <div class="title-card-block">
+      <div class="title-card-text">MANUEL RETIRED IN 2019.<br>HIS METHODS HAVE NOT.</div>
+      <div class="title-card-brand">beautiful.ai</div>
+    </div>
+  </div>
+
+  <!-- SCRIPT 2 -->
+  <div class="script">
+    <div class="script-title">EP. 02 — "EL BLANCO WAITS"</div>
+    <div class="script-info">Runtime: ~60 sec · Character: El Blanco · No Dialogue</div>
+
+    <div class="slugline">INT. CONFERENCE ROOM B — END OF DAY</div>
+    <div class="action">Wide shot. The room is empty except for one OPEN LAPTOP on the long table. The screen is white — a new, untitled presentation. One slide. No title. No content. The cursor blinks.</div>
+
+    <div class="action">Sound: HVAC hum. Distant city noise through glass. The soft electronic pulse of the building.</div>
+
+    <div class="action">The camera begins a slow push toward the laptop. Unhurried. The kind of movement that says: we have time.</div>
+
+    <div class="action">A HAND enters from the right of frame. It rests on the keyboard. The hand is still. A moment passes — five seconds, seven. The hand withdraws.</div>
+
+    <div class="action">The cursor blinks. The screen is white. The camera continues its slow push.</div>
+
+    <div class="action">From off-screen, the sound of a chair rolling back. Footsteps. The light in the room shifts as someone leaves.</div>
+
+    <div class="action">The laptop screen dims slightly — screensaver warning. The cursor keeps blinking. 7 times. 8. 9. 10. 11.</div>
+
+    <div class="action">CUT TO BLACK.</div>
+
+    <div class="title-card-block">
+      <div class="title-card-text">EL BLANCO HAS BEEN HERE<br>LONGER THAN YOU HAVE.<br><br>HE IS VERY PATIENT.</div>
+      <div class="title-card-brand">beautiful.ai</div>
+    </div>
+  </div>
+
+  <!-- SCRIPT 3 -->
+  <div class="script">
+    <div class="script-title">EP. 04 — "AY ARRIVES"</div>
+    <div class="script-info">Runtime: ~75 sec · Character: AY · Two-hander</div>
+
+    <div class="slugline">INT. OPEN PLAN OFFICE — AFTERNOON</div>
+    <div class="action">A COLLEAGUE slides his laptop across the desk toward the WOMAN. His energy: barely contained satisfaction. He's about to show her something.</div>
+
+    <div class="character">COLLEAGUE</div>
+    <div class="dialogue">Watch.</div>
+
+    <div class="action">He types a single prompt. Hits enter. The deck begins to build. Slide by slide. Layout snapping into place. Images appearing. Charts forming. It is fast. It is beautiful.</div>
+
+    <div class="action">We watch her face. The tension releases from her jaw first. Then her shoulders. Then something else — something that might be hope. It is an extraordinary thing to witness, a person being relieved of a burden they'd normalized.</div>
+
+    <div class="character">COLLEAGUE</div>
+    <div class="dialogue">Twenty slides. Eleven seconds.</div>
+
+    <div class="action">She pulls the laptop closer. She reads. The camera watches her face — the same face, reversing. Slide 4: the timeline is wrong. Slide 7: the market data is from 2019. She checks the brand colors against her phone's reference image. Close. Not right.</div>
+
+    <div class="action">She looks up. The Colleague is gone — across the office, already talking to someone else. The laptop is hers now. The deck is hers now. The corrections are hers now.</div>
+
+    <div class="action">She pulls up a new window. Begins to fix. The timestamp in the corner reads 3:48 PM. The presentation is at 9 AM.</div>
+
+    <div class="action">CUT TO BLACK.</div>
+
+    <div class="title-card-block">
+      <div class="title-card-text">AY PROMISED YOU TEN SECONDS.<br>HE FORGOT TO MENTION THE REST.</div>
+      <div class="title-card-brand">beautiful.ai</div>
+    </div>
+  </div>
+</section>
+
+<!-- TONE -->
+<section class="section" id="tone">
+  <div class="section-label">07 — Tone & Visual Language</div>
+  <h2>HOW IT LOOKS AND FEELS</h2>
+
+  <p>The series should feel like the first three minutes of a prestige cable drama — before the plot kicks in, when you don't know anyone yet but you already feel the weight of the world. The camera is patient. The editing is deliberate. The performances are controlled. There is no relief — no comedy, no knowing glance at the audience. The joke, if there is one, is entirely structural. You see it. They don't.</p>
+
+  <div class="tone-grid">
+    <div class="tone-cell yes">
+      <h5>This</h5>
+      <div class="tone-item">Ozark — cold, institutional dread</div>
+      <div class="tone-item">Narcos — mythologizing through voiceover</div>
+      <div class="tone-item">Breaking Bad — mundane settings, operatic weight</div>
+      <div class="tone-item">Slow push shots, wide establishing frames</div>
+      <div class="tone-item">Performances that say more in stillness</div>
+      <div class="tone-item">Sound design over score</div>
+      <div class="tone-item">Consequences, not comedy</div>
+      <div class="tone-item">Title cards that land like verdicts</div>
+    </div>
+    <div class="tone-cell no">
+      <h5>Not This</h5>
+      <div class="tone-item">Quirky startup ad with upbeat music</div>
+      <div class="tone-item">Knowing winks or ironic smirks</div>
+      <div class="tone-item">"We get it, slides are hard 😅"</div>
+      <div class="tone-item">Fast cuts, energetic editing</div>
+      <div class="tone-item">Relatable-coworker humor</div>
+      <div class="tone-item">Product demo embedded in the drama</div>
+      <div class="tone-item">Any character aware they're in a joke</div>
+      <div class="tone-item">The word "actually" in any copy</div>
+    </div>
+  </div>
+
+  <h3>Visual Language — By Character</h3>
+
+  <h4>Manuel</h4>
+  <p>Single practical light source. Almost always a desk lamp. Dark periphery. Everything outside the work is shadow. The palette is warm but constrained — amber and brown, the color of something that used to be comfortable. We frequently shoot his hands, not his face. His face tells us he's fine. His hands tell us the truth.</p>
+
+  <h4>El Blanco</h4>
+  <p>Wide shots only. The screen is always the brightest thing in frame. Blue-white, clinical, indifferent. The palette is cold — grey, white, the color of fluorescent light after hours. We never cut away from the screen too quickly. We let it breathe. We let the blinking cursor do what the cursor does.</p>
+
+  <h4>AY</h4>
+  <p>The only character with modern, bright lighting. His sequences feel almost optimistic — the green of a successful generation, the fast clean movement of AI output. Then the camera lingers a beat too long after the deck is done. That extra beat is where you see it starting to fall apart. The palette shifts from clean to complicated — like watching a bright room notice it has a problem.</p>
+
+  <h3>Sound Design</h3>
+  <p>No score in most episodes. The sound world is the office: HVAC, keyboard clicks, notification tones that have become ambient. In Manuel's episodes, the keyboard is louder than anything else. In El Blanco's episodes, the silence is total. In AY's episodes, the generation sound (the fast build) should feel almost too satisfying — a sound design choice that is itself the setup for the reveal.</p>
+
+  <h3>The Title Card</h3>
+  <p>Every episode ends identically in structure: black screen, white serif type, a pause, then <em>beautiful.ai</em> in the brand font, small, at the bottom. The title cards are the only moments of direct address. They should feel like verdicts. They should feel like the thing the characters were too close to see. The audience sees it. That's the relationship.</p>
+</section>
+
+<!-- DISTRIBUTION -->
+<section class="section" id="distribution">
+  <div class="section-label">08 — Distribution Strategy</div>
+  <h2>WHERE IT LIVES</h2>
+
+  <p>The series is designed to accumulate — to build a mythology through repetition, reference, and community language. The goal is for "El Blanco got me last night" to become something people actually say. Manuel and AY to become vocabulary. The brand creates the language; the language creates the brand.</p>
+
+  <table class="dist-table">
+    <tr>
+      <th>Format</th>
+      <th>Platform</th>
+      <th>Length</th>
+      <th>Cadence</th>
+      <th>Purpose</th>
+    </tr>
+    <tr>
+      <td>Full episodes</td>
+      <td><span class="platform-tag">LinkedIn · Instagram Reels · YouTube Shorts</span></td>
+      <td>60–90 sec</td>
+      <td>2x / week</td>
+      <td>Core series distribution</td>
+    </tr>
+    <tr>
+      <td>Still + title card</td>
+      <td><span class="platform-tag">Twitter/X · LinkedIn static</span></td>
+      <td>Single image</td>
+      <td>Daily</td>
+      <td>Mythology building, shareability</td>
+    </tr>
+    <tr>
+      <td>Character origin episodes</td>
+      <td><span class="platform-tag">YouTube</span></td>
+      <td>4–6 min</td>
+      <td>Quarterly</td>
+      <td>Depth content for invested audience</td>
+    </tr>
+    <tr>
+      <td>"Behind the myth" featurettes</td>
+      <td><span class="platform-tag">LinkedIn · Newsletter</span></td>
+      <td>2–3 min</td>
+      <td>Monthly</td>
+      <td>Brand/culture storytelling</td>
+    </tr>
+    <tr>
+      <td>Comment seeding</td>
+      <td><span class="platform-tag">All platforms</span></td>
+      <td>—</td>
+      <td>Ongoing</td>
+      <td">Community language creation</td>
+    </tr>
+    <tr>
+      <td>Paid amplification</td>
+      <td><span class="platform-tag">Meta · LinkedIn ads</span></td>
+      <td>15–30 sec cuts</td>
+      <td>Campaign-based</td>
+      <td">Top-of-funnel reach — best episodes only</td>
+    </tr>
+  </table>
+
+  <h3>The Accumulation Strategy</h3>
+  <p>Unlike a traditional campaign that peaks and ends, this series is designed to grow. Season One introduces the characters and the mythology. Season Two deepens them — we learn Manuel has disciples, El Blanco has aliases, AY has a successor. The audience is following a world, not watching ads.</p>
+
+  <p>Community language is the metric that matters most. When someone in a comment says <em>"El Blanco showed up at 4 PM and I never recovered"</em> — that is the campaign working at its highest level. That's the brand inside a conversation it didn't have to buy its way into.</p>
+</section>
+
+<!-- CAMPAIGN INTEGRATION -->
+<section class="section" id="campaign">
+  <div class="section-label">09 — Campaign Integration</div>
+  <h2>THE FULL SYSTEM</h2>
+
+  <p>The series is the backbone. Around it, a campaign ecosystem that extends the mythology without breaking it.</p>
+
+  <h3>Wanted Posters</h3>
+  <p>Static creative — designed as deadpan crime fiction "wanted" posters for each character. Each lists their crimes: Manuel's is "Holding Meetings Hostage," "Theft of Thursday Evenings," "Distribution of Unnecessary Suffering." El Blanco's is simply a blank white card with the word WANTED in large type and nothing below it.</p>
+
+  <h3>The Testimony Series</h3>
+  <p>Real customers speak, documentary-style, about their time working under Manuel, El Blanco, or AY — before Beautiful.ai. Not testimonials. <em>Depositions</em>. Shot the same way as the drama series. Same cold aesthetic, same controlled tone. The line between drama and documentary blurs deliberately.</p>
+
+  <h3>The Dossier</h3>
+  <p>A long-form landing page built as a crime investigation case file — "Know Your Antagonists." Each character gets a full profile. Visitors can self-identify: <em>Which one has you?</em> The quiz leads to product use cases.</p>
+
+  <h3>Merchandise (Earned Media Layer)</h3>
+  <p>Limited-run items for the community. "I survived El Blanco" — a simple black card, blank inside except for the line. Manuel's ruler. An AY desk card that reads <em>"It's Done" / (it is not done)</em>. Designed to be photographed and shared. Never sold. Only earned — through community engagement.</p>
+</section>
+
+<!-- TAGLINES -->
+<section class="section" id="taglines">
+  <div class="section-label">10 — Copy & Taglines</div>
+  <h2>THE WORDS</h2>
+  <p style="margin-bottom:40px">Working lines for episodes, title cards, paid creative, and brand moments. All in the same register — controlled, inevitable, serious.</p>
+
+  <div class="taglines">
+    <div class="tagline-item">
+      <div class="tagline-n">01</div>
+      <div>
+        <div class="tagline-text">You know their names. You've done their work. It doesn't have to be this way.</div>
+        <div class="tagline-context">Series campaign line — all three characters</div>
+      </div>
+    </div>
+    <div class="tagline-item">
+      <div class="tagline-n">02</div>
+      <div>
+        <div class="tagline-text">Manuel built things that lasted. You just can't afford the hours anymore.</div>
+        <div class="tagline-context">Manuel — paid creative</div>
+      </div>
+    </div>
+    <div class="tagline-item">
+      <div class="tagline-n">03</div>
+      <div>
+        <div class="tagline-text">El Blanco is not waiting for you to be ready. He already has your afternoon.</div>
+        <div class="tagline-context">El Blanco — social static</div>
+      </div>
+    </div>
+    <div class="tagline-item">
+      <div class="tagline-n">04</div>
+      <div>
+        <div class="tagline-text">AY gave you the deck. Manuel gave you the evening correcting it.</div>
+        <div class="tagline-context">AY — cross-character paid creative</div>
+      </div>
+    </div>
+    <div class="tagline-item">
+      <div class="tagline-n">05</div>
+      <div>
+        <div class="tagline-text">There is another way. There has always been another way.</div>
+        <div class="tagline-context">Season finale title card — brand moment</div>
+      </div>
+    </div>
+    <div class="tagline-item">
+      <div class="tagline-n">06</div>
+      <div>
+        <div class="tagline-text">He didn't invent the suffering. He just perfected it.</div>
+        <div class="tagline-context">Manuel — social series card</div>
+      </div>
+    </div>
+    <div class="tagline-item">
+      <div class="tagline-n">07</div>
+      <div>
+        <div class="tagline-text">El Blanco takes no days off. He is extremely patient. He has your cursor.</div>
+        <div class="tagline-context">El Blanco — email / newsletter</div>
+      </div>
+    </div>
+    <div class="tagline-item">
+      <div class="tagline-n">08</div>
+      <div>
+        <div class="tagline-text">The slide was beautiful. The data was from 2019. AY did not know the difference.</div>
+        <div class="tagline-context">AY — LinkedIn cold creative</div>
+      </div>
+    </div>
+    <div class="tagline-item">
+      <div class="tagline-n">09</div>
+      <div>
+        <div class="tagline-text">Stop working for Manuel. Stop waiting for El Blanco. Stop correcting AY.</div>
+        <div class="tagline-context">Three-character CTA — conversion creative</div>
+      </div>
+    </div>
+    <div class="tagline-item">
+      <div class="tagline-n">10</div>
+      <div>
+        <div class="tagline-text">Quien es Manuel? He's the reason you're still at your desk.</div>
+        <div class="tagline-context">Series launch — social teaser copy</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-logo">BEAUTIFUL.AI</div>
+  <div class="footer-line">Series Bible — V1 — Confidential — Creative Concept</div>
+  <div style="margin-top:32px; font-family:'IBM Plex Mono',monospace; font-size:10px; color:#1e1e1e; letter-spacing:0.2em; text-transform:uppercase;">Manuel. El Blanco. AY. — Three names. One office. No escape.</div>
+</div>
+
+</body>
+</html>
